@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.12.1 — 2026-12-31 (releases built and signed on GitHub)
+
+### Changed
+
+The package now names its repository, and npm shows where each release was built. Nothing in the code changed.
+
 ## 0.12.0 — 2026-08-02 (a return trip encodes nothing)
 
 ### Added
