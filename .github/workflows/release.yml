@@ -9,13 +9,17 @@
 # job asks the registry first and skips when the version is already there. A red release run
 # has to mean something went wrong; "this version already exists" is not that.
 #
-# Publish auth: NPM_TOKEN repository secret. Runs only on tag refs.
+# Publish auth: npm trusted publishing (OIDC), no token. It needs Node 22.14 or later. Runs only on tag refs.
 name: release
 
 on:
     push:
         tags:
             - "v*.*.*"
+
+permissions:
+    contents: read
+    id-token: write # npm trusted publishing signs in with this; no token
 
 jobs:
     publish:
@@ -24,7 +28,7 @@ jobs:
             - uses: actions/checkout@v4
             - uses: actions/setup-node@v4
               with:
-                  node-version: "22.9.0"
+                  node-version: "22.14.0"
                   registry-url: "https://registry.npmjs.org"
             - name: activate declared npm
               run: |
@@ -60,5 +64,3 @@ jobs:
             - name: publish
               if: steps.published.outputs.exists == 'false'
               run: npm publish --access public
-              env:
-                  NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
